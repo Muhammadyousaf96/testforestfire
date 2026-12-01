@@ -1,4 +1,78 @@
-<h1>
-    Hi this is my App Home page 
-    
-</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest Fire Prediction</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #14532d, #166534 45%, #c2410c);
+    color: #fff;
+    padding: 20px;
+  }
+  .card {
+    max-width: 640px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 45px 35px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  }
+  .icon { font-size: 64px; }
+  h1 { font-size: 34px; margin: 10px 0 12px; }
+  p.sub { font-size: 17px; line-height: 1.6; opacity: 0.92; margin-bottom: 28px; }
+  .features {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .features div {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+  }
+  .btn {
+    display: inline-block;
+    background: #fff;
+    color: #9a3412;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 14px 38px;
+    border-radius: 999px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); }
+  .footer { margin-top: 26px; font-size: 13px; opacity: 0.7; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🔥🌲</div>
+    <h1>Forest Fire Weather Index Predictor</h1>
+    <p class="sub">
+      Enter weather and fuel moisture readings, and the model will predict
+      the Fire Weather Index (FWI) for the Algerian forest regions.
+    </p>
+    <div class="features">
+      <div>🌡️ Weather inputs</div>
+      <div>🤖 Ridge Regression</div>
+      <div>⚡ Instant result</div>
+    </div>
+    <a class="btn" href="/predict">Start Prediction →</a>
+    <div class="footer">Built with Flask and scikit-learn</div>
+  </div>
+</body>
+</html>
