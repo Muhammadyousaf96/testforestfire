@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: Arial; max-width: 420px; margin: 40px auto; }
+  input, select, button { width: 100%; padding: 10px; margin: 5px 0; box-sizing: border-box; }
+  button { background: #2563eb; color: white; border: none; cursor: pointer; }
+  .result { background: #dcfce7; padding: 12px; margin-top: 15px; border-radius: 6px; }
+</style>
+</head>
+<body>
+  <h2>Predict FWI</h2>
+  <form method="POST" action="/predict">
+    <input name="Temperature" type="number" step="any" placeholder="Temperature" required>
+    <input name="RH" type="number" step="any" placeholder="RH" required>
+    <input name="Ws" type="number" step="any" placeholder="Ws" required>
+    <input name="Rain" type="number" step="any" placeholder="Rain" required>
+    <input name="FFMC" type="number" step="any" placeholder="FFMC" required>
+    <input name="DMC" type="number" step="any" placeholder="DMC" required>
+    <input name="ISI" type="number" step="any" placeholder="ISI" required>
+    <select name="Classes">
+      <option value="0">Not Fire</option>
+      <option value="1">Fire</option>
+    </select>
+    <select name="Region">
+      <option value="0">Region 0</option>
+      <option value="1">Region 1</option>
+    </select>
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if result is defined %}
+    <div class="result"><b>Predicted FWI: {{ result }}</b></div>
+  {% endif %}
+</body>
+</html>
